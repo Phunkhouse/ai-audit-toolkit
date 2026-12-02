@@ -1,4 +1,8 @@
+<img src="site/assets/logo.svg" alt="" width="56" height="56">
+
 # AI Audit Toolkit
+
+Site and sample report: <https://phunkhouse.github.io/ai-audit-toolkit/>
 
 Skills for auditing software projects with Claude Code and Codex. Each audit starts from the project's actual code and configuration, applies only the checks that fit the detected stack, and writes one evidence-based report. Audits never change the audited project.
 
