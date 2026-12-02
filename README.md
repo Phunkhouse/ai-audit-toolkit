@@ -64,7 +64,8 @@ The shared rules are in [`references/audit-rules.md`](references/audit-rules.md)
 | `references/` | Shared rules, severity, finding format, and method guides for availability and abuse, performance measurement, architecture, cleanup, web quality, scalability, resource efficiency, legal review and test/CI |
 | `profiles/` | Stack-specific questions for frontend, backend, database, infrastructure and AI/LLM projects |
 | `templates/` | `report.md` (common skeleton), `sections/` (one file per audit) and `project-context.md` |
-| `scripts/` | `install.sh`, `validate.sh` and `check-report.sh` |
+| `scripts/` | `install.sh`, `validate.sh`, `check-report.sh` and `build-site.sh` |
+| `site/` | The [project site](https://phunkhouse.github.io/ai-audit-toolkit/), with a sample report from the evals |
 | `evals/` | Fixture applications with planted defects, plus a runner and scorer |
 
 ## Evals
@@ -81,6 +82,7 @@ Current models find nearly every planted defect, so the evals mainly catch regre
 
 - Run `./scripts/validate.sh` after changing anything. It checks Skill frontmatter, referenced paths, shared-rule and ID-prefix use, Markdown links, script syntax and the report checker. It also prints the toolkit commit.
 - CI runs the same check on every pull request and push to `main`, plus a self-check of the eval scorer. The paid evals stay manual.
+- The site in `site/` has no build step, framework, external fonts, analytics or other third-party requests. `./scripts/build-site.sh` copies it into `_site/` and checks its local files; preview with `python3 -m http.server -d _site 8000`. `.github/workflows/pages.yml` deploys it on pushes to `main` that touch the site. Keep the audits table and install steps in step with this README. The sample report is an unedited eval report (`evals/results/` is ignored, so it is copied into `site/samples/` with its answer key); replace both together. Icons and the social card are drawn as SVG in `site/assets/`; re-render their PNGs when an SVG changes.
 - Preview installer changes with `./scripts/install.sh --dry-run` or `./scripts/install.sh --uninstall --dry-run`.
 - Releases are annotated tags only: `git tag -a vX.Y.Z -m "vX.Y.Z: <theme>"` on a `main` commit whose CI passed, then `git push origin vX.Y.Z`. Do not create GitHub Releases. Tag or push only when the owner asks.
 - The [AI starter pack](https://github.com/Phunkhouse/ai-starter-pack) offers optional CI, Playwright and runner recipes that `audit-test-ci` can assess; nothing in this toolkit depends on it.
