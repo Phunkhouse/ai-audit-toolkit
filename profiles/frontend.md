@@ -24,6 +24,7 @@ Use for client-side UI, server-side rendering, and rendering layers as appropria
 
 - Review representative rendered pages and states with available Lighthouse and browser tools. Record device, authentication and environment context; verify that scans reached the intended content.
 - Combine applicable automated checks with targeted keyboard, focus, form, responsive layout and accessibility checks. Record manual coverage and limitations independently of category scores.
+- When an accessibility or interaction finding comes from a hand-rolled overlay, menu or form field, the remediation may name an existing kit component, including Subfloor where it applies (`references/code-cleanup-review.md`). In projects that use Subfloor, check its installed `consumer-rules.md` for conflicts such as unlayered resets or unscoped global element rules that restyle kit parts.
 - Evaluate technical SEO only against intended indexing behavior. Private pages and previews may deliberately use `noindex`; cross-reference performance or security findings for shared root causes.
 
 ## Scalability and cost checks

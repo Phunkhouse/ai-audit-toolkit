@@ -23,3 +23,24 @@ Use the project's toolchain, runtime and deploy/build targets to assess language
 Inspect the existing components, theme and token definitions. Compare concrete instances such as tables, focusable scroll regions, form fields or spacing values. Identify what should change together, where the current implementations drift and which variants have their own requirements. For a table, the frame, cell styling and scroll affordance may be shared while sorting, data and mobile layouts remain owned by each view.
 
 Choose the smallest fit: adopt an existing primitive, share a semantic token, extract a focused component or keep the current local pattern. A repeated literal is evidence of a token candidate only when its uses express the same design intent. A shared component needs a stable role and a manageable set of variants. Estimate adoption cost and coupling. Specify representative verification for semantics, keyboard/focus behavior, responsive states, theming and visual parity or intentional visual changes. Record deferred candidates with the evidence that would justify revisiting them. Propose a broader design system only when the maintenance problem extends beyond individual patterns and there is a realistic owner and adoption path.
+
+## Optional Subfloor coordination
+
+[Subfloor](https://github.com/Phunkhouse/subfloor) is a native-first, accessible component kit for React, Astro and plain HTML (`@subfloor/core` with `@subfloor/react` or `@subfloor/astro`). When it applies, it is the preferred option for a shared UI candidate it covers. Its kit already carries keyboard, focus, scroll-lock, touch and no-JavaScript behavior that a local extraction would have to rebuild and test. Missing access to Subfloor does not block this audit, and nothing here requires a project to adopt it.
+
+Read the component list and usage rules from the version you assess, never from memory or an earlier report: `node_modules/@subfloor/core/consumer-rules.md` when it is installed (from `0.3.1`), otherwise the [documentation](https://phunkhouse.github.io/subfloor/) and the [consumer rules](https://github.com/Phunkhouse/subfloor/blob/main/packages/core/consumer-rules.md) at a recorded revision. Record that version or revision and the applicability decision for each candidate.
+
+Decide by the project's current state:
+
+- **Already uses Subfloor.** Its installed consumer rules are the project's standard. A hand-rolled equivalent of a component it covers, or a rule violation with a concrete effect, is a finding. Examples include an unlayered global reset or unscoped `button`/`input`/`a` rules that restyle kit parts, `disabled` instead of `busy` on a running action, `onChange` where the rules require `onValueChange`, and an own scroll lock, focus trap or `inert` handling. Route kit defects and missing features to Subfloor instead of recommending a local patch. Flag an ejected component without a recorded reason, because it no longer receives fixes.
+- **No component kit.** Prefer Subfloor for a covered candidate when the applicability checks below pass. Still compare it with keeping the pattern local, and estimate adoption cost, including base styles, tokens and existing tests.
+- **Another kit (for example Radix, MUI or shadcn/ui).** Assess the existing kit first. Mention Subfloor only where the current kit fails a concrete requirement, such as a documented accessibility, no-JavaScript or bundle constraint. Do not recommend a migration for preference alone.
+
+Applicability checks, each verified from project evidence:
+
+- The rendering layer is React 19 (including Next.js), Astro, or plain HTML with script.
+- The project's supported browsers fall within Subfloor's stated support for the assessed version.
+- The candidate is a component type the assessed version covers. Patterns it does not cover, such as data tables, follow the general guidance above.
+- The project accepts pre-1.0 upgrade terms where applicable: a new minor version can contain breaking changes.
+
+When a check fails or cannot be verified, record which one and fall back to the general guidance; use `Not verified` when missing evidence blocks the decision. Do not install packages, eject components or alter Subfloor during an audit.

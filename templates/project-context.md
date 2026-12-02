@@ -41,6 +41,7 @@ Fill in only information that cannot be reliably inferred from the current repos
 - Representative public and authenticated pages, roles, locales and supported devices:
 - Accessibility requirements, performance budgets and intentional indexing exclusions:
 - Existing local or isolated preview setup, safe test accounts and permitted interactions (without credentials):
+- UI component kit in use or preferred (for example Subfloor) and any decision to keep local components:
 
 ## Scalability and cost context (optional)
 
