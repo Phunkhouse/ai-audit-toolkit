@@ -84,4 +84,5 @@ Current models find nearly every planted defect, so the evals mainly catch regre
 - Preview installer changes with `./scripts/install.sh --dry-run` or `./scripts/install.sh --uninstall --dry-run`.
 - Releases are annotated tags only: `git tag -a vX.Y.Z -m "vX.Y.Z: <theme>"` on a `main` commit whose CI passed, then `git push origin vX.Y.Z`. Do not create GitHub Releases. Tag or push only when the owner asks.
 - The [AI starter pack](https://github.com/Phunkhouse/ai-starter-pack) offers optional CI, Playwright and runner recipes that `audit-test-ci` can assess; nothing in this toolkit depends on it.
+- [Subfloor](https://github.com/Phunkhouse/subfloor) is an optional accessible component kit that `audit-code-cleanup` weighs, and prefers where it applies, for shared UI candidates; nothing in this toolkit depends on it.
 - The [AI Discovery Toolkit](https://github.com/Phunkhouse/ai-discovery-toolkit) writes a `handover.md` with acceptance criteria and open assumptions; point to it from `docs/audits/context.md` so audits can check behavior against what was approved. Nothing in this toolkit depends on it.

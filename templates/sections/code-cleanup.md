@@ -14,7 +14,7 @@ Prioritize by maintenance benefit, effort and risk. Reference finding IDs for ve
 
 ### Shared UI candidates (when relevant)
 
-List evidence and an adoption decision for each repeated pattern. Reference a finding ID only when the pattern creates a concrete issue.
+List evidence and an adoption decision for each repeated pattern. Reference a finding ID only when the pattern creates a concrete issue. When a component kit such as Subfloor was assessed, name the component, the kit version or revision checked and the result of its applicability checks in the adoption decision.
 
 | Pattern and locations | Shared intent and intentional variants | Adoption decision and rationale | Effort, risk and verification |
 | --- | --- | --- | --- |
