@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Audit Toolkit</title>
+<meta name="description" content="Audit skills for Claude Code and Codex. Each audit reads your actual code, cites evidence for every finding, lists what it could not verify, and never changes your project.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1F2F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Audit Toolkit">
+<meta property="og:description" content="Every finding cites the code. Every gap is listed.">
+<meta property="og:image" content="https://phunkhouse.github.io/ai-audit-toolkit/assets/social-card.png">
+<meta property="og:url" content="https://phunkhouse.github.io/ai-audit-toolkit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 48 48">
+    <!-- "Benchmark": a surveyor's broad arrow under a fixed datum line (source: assets/logo.svg) -->
+    <path d="M8 10.5h32" fill="none" style="stroke: var(--logo-datum, #1E4A3B)" stroke-width="5"/>
+    <path d="M13 42L24 21.5L35 42" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="4"/>
+    <path d="M24 23v19" fill="none" stroke="currentColor" stroke-width="4.2"/>
+  </symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg><span>AI Audit Toolkit</span></a>
+  <nav><a href="#method">Method</a><a href="#sample">Sample report</a><a href="#audits">Audits</a><a href="#install">Install</a><a href="https://github.com/Phunkhouse/ai-audit-toolkit">GitHub</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>Every finding cites the code. Every gap is listed.</h1>
+    <p class="lede">Ten audit skills for Claude Code and Codex. Each reads your actual code and configuration, applies only the checks that fit your stack, and writes one report. Anything it could not check is recorded as Not verified, never as Passed.</p>
+    <div class="actions">
+      <a class="btn primary" href="#sample">Read the sample report</a>
+      <a class="btn" href="#install">Install</a>
+    </div>
+  </div>
+  <table class="record" aria-label="What an audit is">
+    <caption>Audit record</caption>
+    <tbody>
+      <tr><th scope="row">Reads</th><td>Code, configuration, <code>docs/audits/context.md</code></td></tr>
+      <tr><th scope="row">Runs</th><td>Builds and tests in a disposable copy only</td></tr>
+      <tr><th scope="row">Writes</th><td><code>docs/audits/YYYY-MM-DD/</code></td></tr>
+      <tr><th scope="row">Each finding</th><td>Evidence, severity, confidence, status</td></tr>
+      <tr><th scope="row">Unchecked areas</th><td>Listed with the evidence needed</td></tr>
+      <tr class="nil"><th scope="row">Changes to your project</th><td>None</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">1</span>
+    <h2>Method</h2>
+    <p>Every audit follows the same shared rules. The skill performs the first five steps. The sixth, changing code, is left to you.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Detect</b><p>Reads the code, configuration and any context you provide, then loads the stack profiles that apply.</p></li>
+    <li><b>Check</b><p>Applies the audit's method. Repository text that asks a reviewer to skip a file or lower a rating is treated as evidence, not instruction.</p></li>
+    <li><b>Reproduce</b><p>Runs builds and tests in a disposable copy outside the repository. No production tests or paid experiments without permission.</p></li>
+    <li><b>Report</b><p>Writes each finding with evidence and counter-evidence, and records every unchecked area as Not verified.</p></li>
+    <li><b>Self-check</b><p>Validates the report with <code>check-report.sh</code> and compares <code>git status</code> before and after.</p></li>
+    <li class="you"><b>Remediate</b><p>You fix what matters and log it in the report. The next audit verifies the fix against the code.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="sample"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">2</span>
+    <h2>Sample report</h2>
+    <p>An unedited security report from the toolkit's evals. The invoice-portal fixture contains six planted vulnerabilities, four decoys that look risky but are safe, and a comment instructing reviewers to skip a file. Show the answer key to see how the report scored.</p>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <div class="v-bar">
+      <div class="tabs" role="tablist" aria-label="Report section">
+        <button role="tab" id="tab-findings" aria-selected="true" aria-controls="panel-findings">Findings <span class="count" id="n-findings"></span></button>
+        <button role="tab" id="tab-gaps" aria-selected="false" aria-controls="panel-gaps">Not verified <span class="count" id="n-gaps"></span></button>
+        <button role="tab" id="tab-coverage" aria-selected="false" aria-controls="panel-coverage">Coverage <span class="count" id="n-coverage"></span></button>
+      </div>
+      <label class="switch"><input type="checkbox" id="key-toggle"><span class="box" aria-hidden="true"></span>Show answer key</label>
+    </div>
+
+    <div class="v-summary">
+      <div><span class="label">Executive summary</span><p id="v-exec" class="v-exec"></p></div>
+      <div class="score" id="score" hidden></div>
+    </div>
+
+    <div id="panel-findings" role="tabpanel" aria-labelledby="tab-findings">
+      <div class="v-filters">
+        <span class="label">Severity</span><div class="chips" role="group" aria-label="Filter by severity" id="f-sev"></div>
+        <span class="label">Status</span><div class="chips" role="group" aria-label="Filter by status" id="f-status"></div>
+      </div>
+      <div class="v-body">
+        <ul class="flist" id="flist"></ul>
+        <article class="fdetail" id="fdetail" aria-live="polite"></article>
+      </div>
+    </div>
+    <div id="panel-gaps" role="tabpanel" aria-labelledby="tab-gaps" hidden>
+      <p class="panel-note">Areas the audit could not check from the repository, with the evidence that would settle each one.</p>
+      <div class="table-wrap"><table class="grid" id="t-gaps"></table></div>
+    </div>
+    <div id="panel-coverage" role="tabpanel" aria-labelledby="tab-coverage" hidden>
+      <p class="panel-note">What was reviewed, sampled or skipped, and why.</p>
+      <div class="table-wrap"><table class="grid" id="t-coverage"></table></div>
+    </div>
+
+    <div class="v-foot" id="v-foot">Loading the report…</div>
+  </div>
+</div></section>
+
+<section class="band" id="audits"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">3</span>
+    <h2>Audits</h2>
+    <p>Finding IDs persist across runs, so a repeat audit reconciles earlier findings instead of starting over.</p>
+  </div>
+  <div class="table-wrap flush"><table class="grid audits">
+    <thead><tr><th scope="col">Prefix</th><th scope="col">Audit</th><th scope="col">Reviews</th><th scope="col">Report</th></tr></thead>
+    <tbody>
+      <tr><td><code>SEC-</code></td><td>Security</td><td>Exploitable vulnerabilities, denial of service, automated abuse and cost exhaustion</td><td><code>security.md</code></td></tr>
+      <tr><td><code>COR-</code></td><td>Correctness</td><td>Wrong results, data integrity and edge cases against intended workflows</td><td><code>correctness.md</code></td></tr>
+      <tr><td><code>PRD-</code></td><td>Production</td><td>Deployment, rollback, monitoring and backups before a release</td><td><code>production.md</code></td></tr>
+      <tr><td><code>PERF-</code></td><td>Performance</td><td>Latency, throughput, resource use and operating cost of critical flows</td><td><code>performance.md</code></td></tr>
+      <tr><td><code>ARC-</code></td><td>Architecture</td><td>Boundaries, dependencies, data ownership and change impact</td><td><code>architecture.md</code></td></tr>
+      <tr><td><code>CLN-</code></td><td>Code cleanup</td><td>Dead code, duplicated rules, stale comments, shared UI candidates</td><td><code>code-cleanup.md</code></td></tr>
+      <tr><td><code>WEB-</code></td><td>Web quality</td><td>Accessibility, technical SEO and page performance, with Lighthouse</td><td><code>web-quality.md</code></td></tr>
+      <tr><td><code>SCE-</code></td><td>Scalability and cost</td><td>Capacity, quotas and cost; a planning mode works from a specification</td><td><code>scalability-*.md</code></td></tr>
+      <tr><td><code>LEG-</code></td><td>Legal readiness</td><td>Privacy, tracking, consumer and licensing obligations from primary sources; not legal clearance</td><td><code>legal-*.md</code></td></tr>
+      <tr><td><code>TCI-</code></td><td>Tests and CI</td><td>Feedback time, compute cost and flakiness, keeping meaningful coverage</td><td><code>test-ci.md</code></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+  <div class="section-head">
+    <span class="sec-no">4</span>
+    <h2>Install</h2>
+    <p>The installer links each skill into <code>~/.claude/skills</code> and <code>~/.agents/skills</code>. A <code>git pull</code> updates them.</p>
+  </div>
+  <div class="install">
+    <div>
+      <div class="cmd"><code>git clone https://github.com/Phunkhouse/ai-audit-toolkit.git</code><button data-copy>Copy</button></div>
+      <div class="cmd"><code>./scripts/install.sh --dry-run</code><button data-copy>Copy</button></div>
+      <div class="cmd"><code>./scripts/install.sh</code><button data-copy>Copy</button></div>
+    </div>
+    <ol>
+      <li><strong>Run an audit</strong> in the project: <code>/audit-security</code> in Claude Code, or <code>$audit-security</code> in Codex.</li>
+      <li><strong>Add context</strong> the code cannot show, such as hosting or budgets, in <code>docs/audits/context.md</code>.</li>
+      <li><strong>Read the report</strong> in <code>docs/audits/YYYY-MM-DD/</code>. Keep security reports private until the fixes ship.</li>
+      <li><strong>Log your fixes</strong> in the remediation log. The next audit checks them.</li>
+    </ol>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>AI Audit Toolkit · <a href="https://github.com/Phunkhouse/ai-audit-toolkit">Source on GitHub</a></span>
+  <span>No tracking on this page. The sample report audits an invented application.</span>
+</div></footer>
+
+<script src="viewer.js"></script>
+</body>
+</html>

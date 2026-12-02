@@ -77,7 +77,12 @@ done < <(find "$repo_dir" -path "$repo_dir/.git" -prune -o -type f -name '*.md' 
 bash -n "$script_dir/install.sh"
 for script in "$script_dir/check-report.sh" "$repo_dir/evals/run.sh" "$repo_dir/evals/score.sh" "$repo_dir/evals/rescore.sh"; do bash -n "$script"; done
 "$script_dir/check-report.sh" "$repo_dir/scripts/testdata/valid-report.md" >/dev/null
-printf 'Validated %s Skills, local Markdown links, script syntax and the report checker.\n' "$count"
+bash -n "$script_dir/build-site.sh"
+site_tmp="$(mktemp -d)"
+trap 'rm -rf -- "$site_tmp"' EXIT
+"$script_dir/build-site.sh" "$site_tmp/site" >/dev/null
+"$script_dir/check-report.sh" "$repo_dir/site/samples/security-invoice-portal.md" >/dev/null
+printf 'Validated %s Skills, local Markdown links, script syntax, the report checker and the site build.\n' "$count"
 if git -C "$repo_dir" rev-parse --verify HEAD >/dev/null 2>&1; then
   printf 'Toolkit commit: %s\n' "$(git -C "$repo_dir" rev-parse HEAD)"
   if [[ -n "$(git -C "$repo_dir" status --porcelain --untracked-files=normal)" ]]; then

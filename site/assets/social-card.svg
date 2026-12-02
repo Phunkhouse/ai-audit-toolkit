@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Source for social-card.png: the repository's social preview and the site's og:image. -->
+  <rect width="1200" height="630" fill="#191C1B"/>
+  <g transform="translate(59 64) scale(2.6)" fill="none">
+    <path d="M8 10.5h32" stroke="#7FBFA4" stroke-width="5"/>
+    <path d="M13 42L24 21.5L35 42" stroke="#E7E9E6" stroke-width="4.2" stroke-linejoin="miter" stroke-miterlimit="4"/>
+    <path d="M24 23v19" stroke="#E7E9E6" stroke-width="4.2"/>
+  </g>
+  <g font-family="Charter, Bitstream Charter, Iowan Old Style, Georgia, serif" font-weight="700" font-size="70" letter-spacing="-0.7">
+    <text x="80" y="330" fill="#E7E9E6">Every finding cites the code.</text>
+    <text x="80" y="414" fill="#7FBFA4">Every gap is listed.</text>
+  </g>
+  <path d="M80 478h1040" stroke="#3A403D" stroke-width="2"/>
+  <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="22" fill="#9AA19D">
+    <text x="80" y="530">AI Audit Toolkit · for Claude Code and Codex</text>
+    <text x="1120" y="530" text-anchor="end">Changes to your project: <tspan fill="#7FBFA4">None</tspan></text>
+  </g>
+</svg>
