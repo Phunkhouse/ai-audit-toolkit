@@ -30,4 +30,6 @@ Assess no-visitor operation, expected use and cold-cache/invalidation/failure be
 | --- | --- | --- | --- |
 | <cache/fingerprint/token and actual fields/derived inputs> | <update, delete/withdraw, role/tenant boundary and freshness> | <bookkeeping stability, expiry without writes, snapshot races and fallback> | <verified behavior, counter-evidence or limitation; include the mechanism's own cost when relevant> |
 
+For an existing or proposed shared cache, record the checklist results from `references/resource-efficiency.md` that affect the decision, with unchecked points as `Not verified`. For wake recounts and before/after comparisons, state the log's consumers and gaps, the days compared, and any releases or partial rollout days.
+
 Record monitoring metrics, sources, collection/reset windows, review cadence, justified thresholds, owner if known and action before limits. Compare forecast usage until reset plus a justified reserve with remaining shared quota. Inspect the monitoring's own service activity. Prefer existing evidence; this review does not authorize production SQL, installing extensions, resetting counters or changing monitors. Separate code fixes, conditional impact and post-release verification. A release blocker needs a supported conflict with an actual budget, availability or correctness requirement.
