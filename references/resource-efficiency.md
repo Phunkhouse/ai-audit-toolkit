@@ -36,6 +36,10 @@ compute units over horizon = capacity × duration(active intervals in hours)
 
 Merge intervals from all producers for the same endpoint before charging active time. Do not add overlapping timer tails independently, or assume changing one timer creates sleep while another still wakes the service. Evaluate actual schedules, duration, time-zone/DST behavior and existing active periods. Include long-lived activity and provider-originated work where supported; if capacity varies, integrate capacity over active time rather than applying one constant. Apply provider billing rules separately and label the model's limits. Query milliseconds and active compute hours are different dimensions.
 
+Show inputs, equations, units, horizon, ranges, source dates and confidence. Where meaningful, estimate monthly impact or usage until the next reset, with remaining shared quota and justified reserve. Mark unknown traffic, enabled schedules, account settings or prices `Not verified`; do not substitute zero or turn a projection into measured savings. Keep no-visitor fixed work separate from traffic- and dataset-driven growth and avoid double counting them.
+
+When usage evidence exists, choose a recent observation window that represents the relevant schedules and demand; a fixed seven-day window is not mandatory. Segment material configuration, release and workload changes rather than averaging away their effects. Identify feasible responses before exhaustion while preserving required behavior. An eligible paid option is conditional, not the required fallback: verify billing-period costs, allowance treatment and upgrade/reset rules instead of assuming prorating or renewed quota. Label forecasts and missing post-fix measurements explicitly.
+
 ### Count wakes from an existing read log
 
 A wake is a read that arrives after the service has been idle for longer than its verified tail. Where a log or telemetry export already has read timestamps, sort the reads, start a new wake at each such gap, and report both the number of wakes and their merged active time. Then recount without one class of reads, such as a route, loader or job, to estimate what removing that class could save.
@@ -44,10 +48,6 @@ A wake is a read that arrives after the service has been idle for longer than it
 - Compare active time, not only the number of wakes: removing a read that joined two wakes can raise the count while active time falls.
 - Fewer reads need not mean proportionally fewer wakes. Removing repeated reads inside an active period saves little compute time, while isolated reads spread over the day, such as first visits to rarely opened pages, can each pay for a full idle tail and cost the most.
 - A log of one consumer shows only that consumer's wakes. Jobs, previews, monitoring and direct connections may keep the service awake at other times, so its total is not the service's active time, and removing its reads may save less than the recount suggests. Name the consumers the log leaves out, and any sampling or gaps.
-
-Show inputs, equations, units, horizon, ranges, source dates and confidence. Where meaningful, estimate monthly impact or usage until the next reset, with remaining shared quota and justified reserve. Mark unknown traffic, enabled schedules, account settings or prices `Not verified`; do not substitute zero or turn a projection into measured savings. Keep no-visitor fixed work separate from traffic- and dataset-driven growth and avoid double counting them.
-
-When usage evidence exists, choose a recent observation window that represents the relevant schedules and demand; a fixed seven-day window is not mandatory. Segment material configuration, release and workload changes rather than averaging away their effects. Identify feasible responses before exhaustion while preserving required behavior. An eligible paid option is conditional, not the required fallback: verify billing-period costs, allowance treatment and upgrade/reset rules instead of assuming prorating or renewed quota. Label forecasts and missing post-fix measurements explicitly.
 
 ### Compare like windows before and after a change
 
