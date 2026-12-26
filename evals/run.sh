@@ -61,7 +61,8 @@ skill="audit-$audit"
 if [[ -z "${EVAL_AGENT_CMD:-}" ]]; then
   command -v claude >/dev/null || { printf 'claude CLI not found; set EVAL_AGENT_CMD\n' >&2; exit 2; }
   link="$skills_dir/$skill"
-  if [[ ! -L "$link" || "$(readlink "$link")" != "$repo_dir/skills/$skill" ]]; then
+  # Compare physical paths, so a checkout reached through a symlink also matches.
+  if [[ "$(cd -- "$link" 2>/dev/null && pwd -P)" != "$repo_dir/skills/$skill" ]]; then
     printf '%s does not link to this checkout; run ./scripts/install.sh first\n' "$link" >&2
     exit 2
   fi

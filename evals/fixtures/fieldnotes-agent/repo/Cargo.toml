@@ -1,0 +1,16 @@
+[package]
+name = "fieldnotes-agent"
+version = "1.4.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[lib]
+name = "fieldnotes"
+
+[[bin]]
+name = "fieldnotes-agent"
+path = "src/main.rs"
+
+[profile.release]
+panic = "abort"
