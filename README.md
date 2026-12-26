@@ -66,7 +66,7 @@ The shared rules are in [`references/audit-rules.md`](references/audit-rules.md)
 | --- | --- |
 | `skills/` | One `SKILL.md` per audit with its audit-specific method |
 | `references/` | Shared rules, severity, finding format, and method guides for availability and abuse, performance measurement, architecture, cleanup, web quality, scalability, resource efficiency, legal review and test/CI |
-| `profiles/` | Stack-specific questions for frontend, backend, database, infrastructure and AI/LLM projects |
+| `profiles/` | Stack-specific questions for frontend, backend, database, infrastructure, desktop (Windows/macOS), Rust and AI/LLM projects |
 | `templates/` | `report.md` (common skeleton), `sections/` (one file per audit) and `project-context.md` |
 | `scripts/` | `install.sh`, `validate.sh`, `check-report.sh` and `build-site.sh` |
 | `site/` | The [project site](https://phunkhouse.github.io/ai-audit-toolkit/), with a sample report from the evals |
